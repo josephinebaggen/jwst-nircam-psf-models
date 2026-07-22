@@ -1,6 +1,6 @@
 # JWST/NIRCam PSF models
 
-PSF models for all 19 NIRCam filters used in this project. Two versions
+PSF models for all 19 NIRCam filters. Two versions
 per filter, in `psf_models.zip`:
 
 - `psf_{FILTER}_stpsf.fits` — the raw theoretical PSF from
