@@ -1,38 +1,25 @@
 # JWST/NIRCam PSF models
 
-Point spread function (PSF) models for all 19 NIRCam filters used in
-[paper reference / citation goes here]. Two versions are provided per
-filter:
+PSF models for all 19 NIRCam filters used in this project. Two versions
+per filter, in `psf_models.zip`:
 
-- **`psf_{FILTER}_stpsf.fits`** — the raw theoretical PSF, generated with
-  [STPSF](https://stpsf.readthedocs.io) (v2.2.0; Perrin et al. 2014), on a
-  301×301 pixel grid at the native detector pixel scale (0.02″/px for SW
-  filters, 0.04″/px for LW filters), with 4× internal oversampling before
-  binning to the detector plane.
-- **`psf_{FILTER}_smoothed.fits`** — the same STPSF model convolved with a
-  2D Gaussian kernel of width σ (see table below), empirically calibrated
-  to match observed stellar PSFs in real JWST/NIRCam mosaics. This
-  corrects for broadening not captured by the raw optical model (e.g.
-  intra-pixel charge diffusion, drizzle resampling); see the paper
-  appendix for the full derivation.
+- `psf_{FILTER}_stpsf.fits` — the raw theoretical PSF from
+  [STPSF](https://stpsf.readthedocs.io) (v2.2.0), on a 301x301 grid at the
+  native pixel scale (0.02"/px SW, 0.04"/px LW), 4x oversampled internally.
+- `psf_{FILTER}_smoothed.fits` — the same model convolved with a Gaussian
+  kernel (width sigma below), fit empirically to match real stellar PSFs
+  in JWST/NIRCam mosaics.
 
-Both files are single, generic models — they are **not** rotated or
-stacked by exposure position angle. They represent a representative PSF
-for each filter, not a PSF tailored to any specific source or pointing.
+Neither version is rotated or stacked by exposure angle — these are
+generic per-filter models, not tuned to a specific source or pointing.
 
-## Files
+## Parameters
 
-`psf_models/` contains 38 FITS files (2 per filter × 19 filters) plus
-`release_table.csv`, a machine-readable version of the table below.
+sigma is the Gaussian kernel width (native pixels) needed to match the raw
+STPSF model to observed stars, fit using all calibration stars pooled
+across fields. N is the number of stars used.
 
-## PSF broadening parameters
-
-σ is the best-fit Gaussian kernel width (in native pixels) required to
-match the raw STPSF model to observed stellar radial profiles, fit using
-all available calibration stars pooled across every field. N★ is the
-number of stars used in that fit.
-
-| Filter | Pixel scale (″/px) | σ (px) | FWHM STPSF (″) | FWHM smoothed (″) | N★ |
+| Filter | Pixel scale ("/px) | sigma (px) | FWHM STPSF (") | FWHM smoothed (") | N |
 |---|---|---|---|---|---|
 | F070W | 0.02 | 1.048 | 0.0274 | 0.0653 | 24 |
 | F090W | 0.02 | 1.001 | 0.0328 | 0.0646 | 48 |
@@ -54,12 +41,4 @@ number of stars used in that fit.
 | F460M | 0.04 | 0.906 | 0.1494 | 0.1717 | 93 |
 | F480M | 0.04 | 0.915 | 0.1551 | 0.1770 | 68 |
 
-## Citation
-
-If you use these PSF models, please cite:
-
-[citation placeholder — add once the paper is available]
-
-## Contact
-
-Josephine Baggen ([josephine.baggen@yale.edu](mailto:josephine.baggen@yale.edu))
+Contact: Josephine Baggen (josephine.baggen@yale.edu)
