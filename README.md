@@ -1,44 +1,57 @@
 # JWST/NIRCam PSF models
 
-PSF models for all 19 NIRCam filters. Two versions
-per filter, in `psf_models.zip`:
+PSF models for 19 NIRCam filters and every detector, matched to stars in `grizli` mosaics
+(0.02"/pixel in SW, 0.04"/pixel in LW, pixfrac 0.75, square kernel).
 
-- `psf_{FILTER}_stpsf.fits` — the raw theoretical PSF from
-  [STPSF](https://stpsf.readthedocs.io) (v2.2.0), on a 301x301 grid at the
-  native pixel scale (0.02"/px SW, 0.04"/px LW), 4x oversampled internally.
-- `psf_{FILTER}_smoothed.fits` — the same model convolved with a Gaussian
-  kernel (width sigma below), fit empirically to match real stellar PSFs
-  in JWST/NIRCam mosaics.
+**Changed in December 2026:** the models are now made for each detector, and the Gaussian broadening was
+measured again. The old values (July 2026) were too large, because the stars were shifted to a pixel center
+before the fit. Please use the new files.
 
-Neither version is rotated or stacked by exposure angle — these are
-generic per-filter models, not tuned to a specific source or pointing.
+## Files
+
+- `psf_models_smoothed.zip`: STPSF model convolved with the Gaussian below. Use these for mosaics.
+- `psf_models_stpsf.zip`: the same models without the broadening.
+- `psf_parameters.csv`: the table below.
+
+The files are called `psf_FILTER_DETECTOR_smoothed.fits`. `MEAN` is the plain average over the detectors.
+All models are 301 x 301 pixels and sum to 1.
+
+The models are **not rotated**. In a mosaic with several position angles or detectors, rotate and combine
+them first: rotate the model of each exposure's detector to its position angle, and average them with the
+exposure times as weights.
 
 ## Parameters
 
-sigma is the Gaussian kernel width (native pixels) needed to match the raw
-STPSF model to observed stars, fit using all calibration stars pooled
-across fields. N is the number of stars used.
+Sigma is the width of the Gaussian in mosaic pixels, with the bootstrap error. N is the number of stars.
 
-| Filter | Pixel scale ("/px) | sigma (px) | FWHM STPSF (") | FWHM smoothed (") | N |
+| Filter | Pixel scale (") | Sigma (pix) | FWHM STPSF (") | FWHM smoothed (") | N |
 |---|---|---|---|---|---|
-| F070W | 0.02 | 1.048 | 0.0274 | 0.0653 | 24 |
-| F090W | 0.02 | 1.001 | 0.0328 | 0.0646 | 48 |
-| F115W | 0.02 | 1.022 | 0.0393 | 0.0665 | 54 |
-| F140M | 0.02 | 0.983 | 0.0467 | 0.0686 | 34 |
-| F150W | 0.02 | 0.971 | 0.0492 | 0.0696 | 40 |
-| F182M | 0.02 | 0.896 | 0.0600 | 0.0740 | 55 |
-| F200W | 0.02 | 0.886 | 0.0638 | 0.0768 | 72 |
-| F210M | 0.02 | 0.844 | 0.0679 | 0.0787 | 88 |
-| F250M | 0.04 | 0.989 | 0.0842 | 0.1321 | 58 |
-| F277W | 0.04 | 0.971 | 0.0908 | 0.1347 | 39 |
-| F300M | 0.04 | 0.966 | 0.0987 | 0.1390 | 60 |
-| F335M | 0.04 | 0.958 | 0.1100 | 0.1457 | 42 |
-| F356W | 0.04 | 0.972 | 0.1149 | 0.1503 | 115 |
-| F360M | 0.04 | 0.933 | 0.1181 | 0.1495 | 103 |
-| F410M | 0.04 | 0.908 | 0.1323 | 0.1583 | 111 |
-| F430M | 0.04 | 0.905 | 0.1386 | 0.1629 | 32 |
-| F444W | 0.04 | 0.963 | 0.1401 | 0.1679 | 195 |
-| F460M | 0.04 | 0.906 | 0.1494 | 0.1717 | 93 |
-| F480M | 0.04 | 0.915 | 0.1551 | 0.1770 | 68 |
+| F070W | 0.02 | 0.91 ± 0.03 | 0.027 | 0.059 | 24 |
+| F090W | 0.02 | 0.87 ± 0.03 | 0.033 | 0.059 | 46 |
+| F115W | 0.02 | 0.87 ± 0.02 | 0.039 | 0.060 | 52 |
+| F140M | 0.02 | 0.81 ± 0.03 | 0.047 | 0.062 | 34 |
+| F150W | 0.02 | 0.82 ± 0.03 | 0.049 | 0.064 | 40 |
+| F182M | 0.02 | 0.79 ± 0.02 | 0.060 | 0.071 | 55 |
+| F200W | 0.02 | 0.80 ± 0.02 | 0.064 | 0.074 | 67 |
+| F210M | 0.02 | 0.78 ± 0.02 | 0.068 | 0.077 | 86 |
+| F250M | 0.04 | 0.89 ± 0.02 | 0.084 | 0.124 | 58 |
+| F277W | 0.04 | 0.89 ± 0.02 | 0.091 | 0.128 | 38 |
+| F300M | 0.04 | 0.86 ± 0.01 | 0.099 | 0.132 | 60 |
+| F335M | 0.04 | 0.84 ± 0.02 | 0.110 | 0.138 | 42 |
+| F356W | 0.04 | 0.87 ± 0.01 | 0.115 | 0.143 | 108 |
+| F360M | 0.04 | 0.83 ± 0.01 | 0.118 | 0.143 | 98 |
+| F410M | 0.04 | 0.81 ± 0.01 | 0.132 | 0.153 | 111 |
+| F430M | 0.04 | 0.81 ± 0.02 | 0.139 | 0.158 | 32 |
+| F444W | 0.04 | 0.87 ± 0.01 | 0.140 | 0.163 | 187 |
+| F460M | 0.04 | 0.82 ± 0.01 | 0.149 | 0.167 | 93 |
+| F480M | 0.04 | 0.84 ± 0.01 | 0.155 | 0.173 | 68 |
+
+The broadening depends on how the mosaic was drizzled. For other pixel scales or drizzle settings, check it with stars.
+
+## Reference
+
+Baggen et al., in prep.
+
+The images and PSFs of the LRDs in the paper will be on Zenodo when the paper is out: https://doi.org/10.5281/zenodo.25334318
 
 Contact: Josephine Baggen (josephine.baggen@yale.edu)
