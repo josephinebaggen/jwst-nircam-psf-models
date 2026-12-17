@@ -1,26 +1,27 @@
 # JWST/NIRCam PSF models
 
-Theoretical PSFs ([STPSF](https://stpsf.readthedocs.io)) are a bit too sharp compared to real stars in NIRCam mosaics.
-We fix this by convolving them with a Gaussian of width sigma, measured with stars.
+PSF models for 19 NIRCam filters, used in Baggen et al. (in prep.).
 
-## I just need a PSF
+We find that the theoretical PSFs from [STPSF](https://stpsf.readthedocs.io) (v2.2.0) are slightly narrower than the
+stars in our mosaics. We therefore convolve them with a Gaussian, with a width (sigma) that we measured from stars in
+each filter.
 
-Take `psf_FILTER_MEAN_smoothed.fits` from `psf_models_smoothed.zip`. That's it.
+## Files
 
-Or make your own: run STPSF for your filter, and convolve it with a Gaussian with the sigma from the table below.
+- `psf_models_smoothed.zip`: STPSF models convolved with the Gaussian
+- `psf_models_stpsf.zip`: STPSF models without the Gaussian
+- `psf_parameters.csv`: the table below
 
-## Do I need to rotate it?
+There is one model for each detector, and an average over the detectors (`MEAN`).
 
-- **Large galaxies:** this hardly matters, use the PSF as it is.
-- **Compact or bright sources:** yes, ideally. Rotate the PSF to the position angle of your observations. If your image
-  combines several angles, rotate the PSF to each angle and average them, weighted by exposure time.
+## Orientation
 
-All PSFs here are not rotated (0 degrees). There is also one for each detector, because they differ slightly,
-mostly in the bluest filters.
+The models are not rotated (0 degrees). For large galaxies this makes little difference. For compact or bright sources,
+we rotate the models to the position angle of each exposure and average them, weighted by exposure time.
 
-## Sigma per filter
+## Parameters
 
-For mosaics with 0.02"/pixel (F070W-F210M) and 0.04"/pixel (F250M-F480M). Sigma is in these pixels, N is the number of stars.
+Sigma is in pixels of the mosaic, and N is the number of stars.
 
 | Filter | Pixel scale (") | Sigma (pix) | FWHM STPSF (") | FWHM smoothed (") | N |
 |---|---|---|---|---|---|
@@ -43,12 +44,6 @@ For mosaics with 0.02"/pixel (F070W-F210M) and 0.04"/pixel (F250M-F480M). Sigma 
 | F444W | 0.04 | 0.87 ± 0.01 | 0.140 | 0.163 | 187 |
 | F460M | 0.04 | 0.82 ± 0.01 | 0.149 | 0.167 | 93 |
 | F480M | 0.04 | 0.84 ± 0.01 | 0.155 | 0.173 | 68 |
-
-## Files
-
-- `psf_models_smoothed.zip`: the broadened PSFs (use these)
-- `psf_models_stpsf.zip`: the original STPSF models
-- `psf_parameters.csv`: the table above
 
 ## Reference
 
