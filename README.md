@@ -1,24 +1,26 @@
 # JWST/NIRCam PSF models
 
-PSF models for 19 NIRCam filters and every detector, matched to stars in `grizli` mosaics
-(0.02"/pixel in SW, 0.04"/pixel in LW, pixfrac 0.75, square kernel).
+Theoretical PSFs ([STPSF](https://stpsf.readthedocs.io)) are a bit too sharp compared to real stars in NIRCam mosaics.
+We fix this by convolving them with a Gaussian of width sigma, measured with stars.
 
-## Files
+## I just need a PSF
 
-- `psf_models_smoothed.zip`: STPSF model convolved with the Gaussian below. Use these for mosaics.
-- `psf_models_stpsf.zip`: the same models without the broadening.
-- `psf_parameters.csv`: the table below.
+Take `psf_FILTER_MEAN_smoothed.fits` from `psf_models_smoothed.zip`. That's it.
 
-The files are called `psf_FILTER_DETECTOR_smoothed.fits`. `MEAN` is the plain average over the detectors.
-All models are 301 x 301 pixels and sum to 1.
+Or make your own: run STPSF for your filter, and convolve it with a Gaussian with the sigma from the table below.
 
-The models are **not rotated**. In a mosaic with several position angles or detectors, rotate and combine
-them first: rotate the model of each exposure's detector to its position angle, and average them with the
-exposure times as weights.
+## Do I need to rotate it?
 
-## Parameters
+- **Large galaxies:** this hardly matters, use the PSF as it is.
+- **Compact or bright sources:** yes, ideally. Rotate the PSF to the position angle of your observations. If your image
+  combines several angles, rotate the PSF to each angle and average them, weighted by exposure time.
 
-Sigma is the width of the Gaussian in mosaic pixels, with the bootstrap error. N is the number of stars.
+All PSFs here are not rotated (0 degrees). There is also one for each detector, because they differ slightly,
+mostly in the bluest filters.
+
+## Sigma per filter
+
+For mosaics with 0.02"/pixel (F070W-F210M) and 0.04"/pixel (F250M-F480M). Sigma is in these pixels, N is the number of stars.
 
 | Filter | Pixel scale (") | Sigma (pix) | FWHM STPSF (") | FWHM smoothed (") | N |
 |---|---|---|---|---|---|
@@ -41,6 +43,12 @@ Sigma is the width of the Gaussian in mosaic pixels, with the bootstrap error. N
 | F444W | 0.04 | 0.87 ± 0.01 | 0.140 | 0.163 | 187 |
 | F460M | 0.04 | 0.82 ± 0.01 | 0.149 | 0.167 | 93 |
 | F480M | 0.04 | 0.84 ± 0.01 | 0.155 | 0.173 | 68 |
+
+## Files
+
+- `psf_models_smoothed.zip`: the broadened PSFs (use these)
+- `psf_models_stpsf.zip`: the original STPSF models
+- `psf_parameters.csv`: the table above
 
 ## Reference
 
