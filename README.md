@@ -16,9 +16,7 @@ stars in our mosaics. So we convolve them with a Gaussian, with a width (sigma) 
 For most things, the `MEAN` model of your filter should be fine (for example `psf_F200W_MEAN_smoothed.fits`). This is
 the average over the NIRCam detectors.
 
-There is also a model for each detector, but the differences are small: the peak changes by up to about 4% in F070W,
-and by about 1% in F182M and redder filters. We only noticed it when looking for faint light right next to a bright
-point source. The detector is in the name of the exposure files (for example `nrcb1`, or `nrcblong` for `NRCB5`).
+There is also a model for each detector, but they all look very similar.
 
 The models are not rotated (0 degrees). For large galaxies this hardly matters. For compact or bright sources it does,
 so there we rotate the models to the position angle of each exposure and average them, weighted by exposure time.
