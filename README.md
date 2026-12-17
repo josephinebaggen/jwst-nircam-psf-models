@@ -46,8 +46,6 @@ Sigma is the width of the Gaussian in mosaic pixels, with the bootstrap error. N
 | F460M | 0.04 | 0.82 ± 0.01 | 0.149 | 0.167 | 93 |
 | F480M | 0.04 | 0.84 ± 0.01 | 0.155 | 0.173 | 68 |
 
-The broadening depends on how the mosaic was drizzled. For other pixel scales or drizzle settings, check it with stars.
-
 ## Reference
 
 Baggen et al., in prep.
