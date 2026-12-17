@@ -3,10 +3,6 @@
 PSF models for 19 NIRCam filters and every detector, matched to stars in `grizli` mosaics
 (0.02"/pixel in SW, 0.04"/pixel in LW, pixfrac 0.75, square kernel).
 
-**Changed in December 2026:** the models are now made for each detector, and the Gaussian broadening was
-measured again. The old values (July 2026) were too large, because the stars were shifted to a pixel center
-before the fit. Please use the new files.
-
 ## Files
 
 - `psf_models_smoothed.zip`: STPSF model convolved with the Gaussian below. Use these for mosaics.
