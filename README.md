@@ -2,9 +2,8 @@
 
 PSF models for 19 NIRCam filters, used in Baggen et al. (in prep.).
 
-We find that the theoretical PSFs from [STPSF](https://stpsf.readthedocs.io) (v2.2.0) are slightly narrower than the
-stars in our mosaics. We therefore convolve them with a Gaussian, with a width (sigma) that we measured from stars in
-each filter.
+We noticed that the theoretical PSFs from [STPSF](https://stpsf.readthedocs.io) (v2.2.0) are a bit narrower than the
+stars in our mosaics. So we convolve them with a Gaussian, with a width (sigma) that we measured from stars in each filter.
 
 ## Files
 
@@ -12,12 +11,17 @@ each filter.
 - `psf_models_stpsf.zip`: STPSF models without the Gaussian
 - `psf_parameters.csv`: the table below
 
-There is one model for each detector, and an average over the detectors (`MEAN`).
+## Which one to use?
 
-## Orientation
+For most things, the `MEAN` model of your filter should be fine (for example `psf_F200W_MEAN_smoothed.fits`). This is
+the average over the NIRCam detectors.
 
-The models are not rotated (0 degrees). For large galaxies this makes little difference. For compact or bright sources,
-we rotate the models to the position angle of each exposure and average them, weighted by exposure time.
+There is also a model for each detector, but the differences are small: the peak changes by at most 4% in F070W,
+and by about 1% or less in F182M and redder filters. We only noticed it when looking for faint light right next to a bright
+point source. The detector is in the name of the exposure files (for example `nrcb1`, or `nrcblong` for `NRCB5`).
+
+The models are not rotated (0 degrees). For large galaxies this hardly matters. For compact or bright sources it does,
+so there we rotate the models to the position angle of each exposure and average them, weighted by exposure time.
 
 ## Parameters
 
