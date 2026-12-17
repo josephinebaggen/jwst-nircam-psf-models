@@ -16,7 +16,8 @@ stars in our mosaics. So we convolve them with a Gaussian, with a width (sigma) 
 For most things, the `MEAN` model of your filter should be fine (for example `psf_F200W_MEAN_smoothed.fits`). This is
 the average over the NIRCam detectors.
 
-There is also a model for each detector, but they all look very similar.
+There is also a model for each detector. They all look very similar, but the small differences can matter when looking
+for faint light right next to a bright point source, like we do in the paper.
 
 The models are not rotated (0 degrees). For large galaxies this hardly matters. For compact or bright sources it does,
 so there we rotate the models to the position angle of each exposure and average them, weighted by exposure time.
